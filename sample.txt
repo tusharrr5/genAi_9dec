@@ -1,0 +1,35 @@
+Generative AI - Lecture 03: Document Ingestion & Chunking Sample
+==================================================================
+
+Course: Applied Generative AI
+Module: Unstructured & Structured Data Loaders
+Date: 2026-12-03
+
+1. Overview
+-----------
+Modern Retrieval-Augmented Generation (RAG) pipelines ingest documents from
+multiple formats, including plain text (.txt), Portable Document Format (.pdf),
+and spreadsheets (.xlsx). Consistent preprocessing ensures high retrieval
+accuracy and minimal context noise.
+
+2. Key Pipeline Stages
+----------------------
+- Ingestion: Load raw files using format-specific parsers.
+- Normalization: Strip extraneous whitespace and standardize encodings (UTF-8).
+- Chunking: Split long documents into overlapping segments (e.g., 500 tokens
+  with a 50-token overlap) to preserve semantic continuity.
+- Embedding: Convert text chunks into dense vector representations.
+- Indexing: Store vectors alongside document metadata in a vector database.
+
+3. Sample Metrics
+-----------------
+| Format | Avg Parse Time (ms) | Typical Chunk Count | Notes                     |
+| ------ | ------------------- | ------------------- | ------------------------- |
+| TXT    | 2.4                 | 8                   | Fastest, no layout parsing|
+| PDF    | 48.7                | 24                  | Requires layout/OCR check |
+| XLSX   | 15.2                | 12                  | Preserve row/column headers|
+
+4. Summary
+----------
+Clean sample files allow deterministic testing of text splitters, metadata
+extractors, and table parsers before scaling to production datasets.
